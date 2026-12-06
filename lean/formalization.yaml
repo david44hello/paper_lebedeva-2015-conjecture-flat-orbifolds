@@ -1,0 +1,221 @@
+version: v0.4
+project:
+  name: Lebedeva's Conjecture for Flat Orbifolds up to Dimension 3, Abelian Point Groups, and Cocompact Reduction
+  description: >-
+    This formalization proves unconditionally in Lean 4.35.0 from Lean's three standard axioms
+    alone (propext, Classical.choice, Quot.sound), with zero custom Lean axioms, zero external
+    mathematical hypotheses, and zero proof holes in lean/LebedevaOrbifolds/ or
+    lean/RegistrySolution.lean, nine headline theorems on the count M(Gamma) of conjugacy classes
+    of maximal finite subgroups of discrete isometric and cocompact crystallographic groups
+    Gamma <= Isom(E^n) compared in lean/RegistryChallenge.lean against lean/RegistrySolution.lean:
+    (1) cocompact reduction thm_2_1_cocompact with the Bieberbach-Zassenhaus theorem discharged
+    unconditionally in Lean; (2) universal mutual-preservation midpoint disjointness and weighted
+    packing thm_2_3_midpoint_disjoint; (3) the unconditional 0-dimensional singularity bound
+    N(Gamma) <= 2^n (cor_zero_dim_le_two_pow); (4) normal-abelian sector and full abelian point
+    group bounds W(Gamma) <= 2^n (cor_2_4_normal_abelian, cor_2_4_abelian); (5) universal
+    unweighted Q-reducible fibration thm_2_6_fibration; (6) minimal-dimension counterexample
+    structure cor_1_3_minimal_counterexample; (7) computer-free 3D cubic point-group classification
+    and bound M(Gamma) <= 7 (thm_2_11_dim3_cubic); and (8) the complete computer-free resolution of
+    Lebedeva's conjecture M(Gamma) <= 2^n for every discrete Gamma <= Isom(E^n) with n <= 3
+    (thm_2_11_dim_le_3). Outside the 9-target RegistryChallenge.lean, the companion 33-target
+    library (lean/LebedevaOrbifolds/Paper/Statements.lean and comparator/) proves 20 additional
+    unconditional theorems (including Theorem 1.5 projection, Theorem 1.6(c) infinite 8k-dimensional
+    split C_6 subwreath bound W <= 127^k, Proposition 2.5 I2_1 3 overlap, Example 2.7 P3_1
+    obstruction, Proposition 3.4 nine-grid disproof, and the three Conjecture 4.3 lower-bound
+    families) and 4 declarations explicitly parameterized by named Prop hypotheses for Lebedeva
+    (2015, Thm. 1.5) box rigidity and the dual-implementation 5,019-type BBNWZ computer census
+    in dimensions 2 <= n <= 4.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.MG
+  - math.GR
+  msc2020:
+  - 20H15
+  - 53C23
+  - 57R18
+  - 51F15
+sources:
+- title: "Counting Singularities of Flat Orbifolds: Lebedeva's Conjecture Resolved up to Dimension 4 and for Abelian Point Groups"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24841896
+  type: paper
+  location: https://hexagonmath.org/2612.00465
+  relationship: formalizes
+- title: Alexandrov spaces with maximal number of extremal points
+  authors:
+  - Nina Lebedeva
+  id: arXiv:1111.7253
+  type: paper
+  location: https://arxiv.org/abs/1111.7253
+  relationship: background
+  note: >-
+    Geom. Topol. 19 (2015), 1493-1521 (DOI 10.2140/gt.2015.19.1493). Classical origin of the
+    2^n extremal-point / flat-orbifold singularity problem; Theorem 1.5 box rigidity is used as an
+    explicit Prop hypothesis only on two companion declarations outside RegistryChallenge.lean.
+- title: A gallery of open problems in geometry that keep me puzzled and amused
+  authors:
+  - Anton Petrunin
+  id: arXiv:2510.11908
+  type: paper
+  location: https://arxiv.org/abs/2510.11908
+  relationship: background
+  note: >-
+    Arnold Math. J. 12(3) (2026), 102-121 (DOI 10.56994/armj.012.003.004). Survey posing
+    Lebedeva's conjecture on maximal finite subgroups of discrete Euclidean isometry groups.
+- title: Uniform boundedness on extremal subsets in Alexandrov spaces
+  authors:
+  - Tadashi Fujioka
+  id: arXiv:1809.00603
+  type: paper
+  location: https://arxiv.org/abs/1809.00603
+  relationship: background
+  note: >-
+    J. Geom. Anal. 35(2) (2025), Art. 46. General Alexandrov-space finiteness context for extremal
+    subsets and flat orbifolds.
+- title: Spaces of Constant Curvature
+  authors:
+  - Joseph A. Wolf
+  id: 10.1090/chel/372
+  type: book
+  location: https://doi.org/10.1090/chel/372
+  relationship: independently-proves
+  note: >-
+    6th ed., AMS Chelsea Publishing, 2011. Classical reference for the Bieberbach-Zassenhaus
+    structure theorem for discrete Euclidean isometry groups, proved unconditionally from first
+    principles in Lean (LebedevaOrbifolds/Proofs/BieberbachZassenhaus.lean) to discharge
+    thm_2_1_cocompact without external hypotheses.
+- title: "Properly Discontinuous Groups of Affine Transformations: A Survey"
+  authors:
+  - Herbert Abels
+  id: 10.1023/A:1012019004745
+  type: paper
+  location: https://doi.org/10.1023/A:1012019004745
+  relationship: background
+  note: >-
+    Geom. Dedicata 87 (2001), 309-333. Background on discrete affine isometry groups and the
+    Bieberbach-Zassenhaus reduction.
+- title: Crystallographic Groups of Four-Dimensional Space
+  authors:
+  - Harold Brown
+  - Rolf Bülow
+  - Joachim Neubüser
+  - Hans Wondratschek
+  - Hans Zassenhaus
+  type: book
+  relationship: background
+  note: >-
+    John Wiley & Sons, New York, 1978 (ISBN 978-0-471-03095-9). Background classification for
+    3D/4D crystallographic groups; 3D cubic point-group classification is proved unconditionally
+    in Lean (thm_2_11_dim3_cubic), while the 2 <= n <= 4 BBNWZ computer census enters only two
+    companion declarations outside RegistryChallenge.lean.
+status:
+  scope: >-
+    Formalizes in Lean 4.35.0 with Mathlib v4.35.0 nine headline 100%-unconditional theorems
+    from the focused paper (Theorems 1.1/2.1, 1.2/2.3, Corollary 2.4 abelian and normal-abelian,
+    unconditional N(Gamma) <= 2^n, Theorem 1.3(a)/2.6 fibration, Corollary 1.3 minimal
+    counterexample, and Theorem 1.4/2.11 3D cubic and complete computer-free n <= 3 resolution),
+    compared in the self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean,
+    278 lines / 14.5 KiB, namespace LebedevaOrbifoldsRegistry) against lean/RegistrySolution.lean.
+    Every declaration depends solely on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound), with zero custom Lean axioms, zero external hypotheses in RegistryChallenge.lean,
+    zero native_decide, and no proof holes in lean/LebedevaOrbifolds/ or lean/RegistrySolution.lean.
+    Outside RegistryChallenge.lean, the companion 33-target library (lean/LebedevaOrbifolds/ and
+    comparator/) proves 20 additional unconditional claims and 4 claims explicitly parameterized by
+    LebedevaBoxRigidityProp (Lebedeva 2015 Thm. 1.5) or BBNWZCensusDim2to4Prop (dual-implementation
+    5,019-type BBNWZ computer census, logs in lean/logs/). Explicitly not formalized: open
+    Conjectures 4.1-4.3 in Section 4 (apart from the three proved lower-bound constructions) and
+    the Table 2 exact histograms for 2 <= n <= 4 (checked by independent Python and GAP scripts).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
+      comparator files, and audit scripts; separate Google Gemini sessions independently ran cold
+      builds, kernel replay, comparator checks, and packaging; and a separate Google Gemini
+      session independently audited all 33 statements against the paper. Google Gemini thus
+      participated in both production and review via separate independent runs.
+fidelity:
+  divergences: >-
+    All nine declarations compared in lean/RegistryChallenge.lean vs lean/RegistrySolution.lean
+    are 100% unconditional with zero external hypotheses, zero custom Lean axioms, and zero
+    native_decide. Across the underlying proof library lean/LebedevaOrbifolds/, finite arithmetic
+    and group-table checks use 250 kernel-checked decide calls (primarily ZMod 2, ZMod 3, Fin,
+    and 48-element O_h checks, including CubicSubgroups.lean and CubicLattice.lean), verified by
+    Lean's kernel and all six independent export checkers. Key imported Mathlib v4.35.0
+    foundations (Mazur-Ulam toRealLinearIsometryEquiv, Lebesgue/Haar scaling, Polynomial.cyclotomic,
+    EuclideanSpace, QuotientAddGroup) are credited in lean/WHAT_TO_READ.md and lean/AUDIT_NOTES.md.
+    The n = 4 BBNWZ computer census and Lebedeva (2015) Thm. 1.5 box rigidity are isolated in
+    four companion library declarations outside RegistryChallenge.lean.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    An independent verifier ran cold builds from empty (bash scripts/check.sh, 0 errors, 0
+    warnings), verified all 33 mapped declarations plus the 9 RegistrySolution targets depend
+    solely on propext, Classical.choice, and Quot.sound, completed full 6-kernel leanexport
+    replay plus standalone nanoda 0.4.32, verified lake comparator on lean/comparator.json (9
+    headline unconditional targets) in Standard, 6-kernel --paranoid, and external nanoda 0.4.32
+    modes (all accepted) plus a mutated-definition negative control (rejected, exit 1), and passed
+    stage_check.sh and palomar_contract_run.py. A separate independent reader audited all 33
+    declarations and 5 definition modules line-by-line against the v1.01 paper.
+alignment:
+  namespace: LebedevaOrbifoldsRegistry
+  statements:
+  - source: Theorem 1.1 / Theorem 2.1 (Cocompact reduction with Bieberbach-Zassenhaus proved unconditionally in Lean)
+    lean: LebedevaOrbifoldsRegistry.thm_2_1_cocompact
+    module: RegistryChallenge
+    status: proved
+    note: Every discrete Gamma <= Isom(E^n) descends modulo a finite normal kernel to a cocompact crystallographic group Gamma_bar <= Isom(E^k) with M(Gamma) = M(Gamma_bar), W(Gamma) <= 2^(n-k) W(Gamma_bar), and k = n on equality under IH_M(<n).
+  - source: Theorem 1.2 / Theorem 2.3 (Universal mutual-preservation midpoint disjointness and weighted bound)
+    lean: LebedevaOrbifoldsRegistry.thm_2_3_midpoint_disjoint
+    module: RegistryChallenge
+    status: proved
+    note: Under MutuallyPreserves on I subseteq M(Gamma), distinct lifted midpoint sets have null overlap and sum_{c in I} 2^(d_c) <= 2^n.
+  - source: Section 1 / Section 2.2 (Unconditional 0-dimensional singularity bound N(Gamma) <= 2^n)
+    lean: LebedevaOrbifoldsRegistry.cor_zero_dim_le_two_pow
+    module: RegistryChallenge
+    status: proved
+    note: Every cocompact crystallographic group Gamma <= Isom(E^n) has finitely many 0-dimensional maximal classes and satisfies N(Gamma) <= 2^n unconditionally.
+  - source: Theorem 1.2 / Corollary 2.4 (Normal-abelian sector bound)
+    lean: LebedevaOrbifoldsRegistry.cor_2_4_normal_abelian
+    module: RegistryChallenge
+    status: proved
+    note: For any normal abelian subgroup Nsub <= pointGroup Gamma, the weighted sum over classes with linear part in Nsub is at most 2^n.
+  - source: Theorem 1.2 / Corollary 2.4 (All abelian point groups satisfy W(Gamma) <= 2^n)
+    lean: LebedevaOrbifoldsRegistry.cor_2_4_abelian
+    module: RegistryChallenge
+    status: proved
+    note: Every cocompact crystallographic group with abelian point group satisfies Finite (MaxFiniteClasses Gamma) and W(Gamma) <= 2^n.
+  - source: Theorem 1.3(a) / Theorem 2.6 (Universal unweighted Q-reducible fibration)
+    lean: LebedevaOrbifoldsRegistry.thm_2_6_fibration
+    module: RegistryChallenge
+    status: proved
+    note: A proper nonzero G-invariant rational subspace yields base and fiber crystallographic groups with M(Gamma) <= sum_alpha M(Gamma_f alpha) <= M(Gamma_B) * B.
+  - source: Theorem 1.3 Corollary (Minimal-dimension counterexample structure)
+    lean: LebedevaOrbifoldsRegistry.cor_1_3_minimal_counterexample
+    module: RegistryChallenge
+    status: proved
+    note: Any minimal-dimension counterexample to M(Gamma) <= 2^n is cocompact crystallographic with Q-irreducible non-abelian point group, 3 * commutantDim Gamma <= n, and commutantDim Gamma = 1 for prime n.
+  - source: Theorem 1.4 / Theorem 2.11 (Computer-free 3D cubic point-group classification and M(Gamma) <= 7)
+    lean: LebedevaOrbifoldsRegistry.thm_2_11_dim3_cubic
+    module: RegistryChallenge
+    status: proved
+    note: Every Q-irreducible 3D cubic crystallographic group satisfies Finite (MaxFiniteClasses Gamma) and M(Gamma) <= 7 unconditionally.
+  - source: Theorem 1.4 / Theorem 2.11 (Complete computer-free proof of Lebedeva's conjecture for n <= 3)
+    lean: LebedevaOrbifoldsRegistry.thm_2_11_dim_le_3
+    module: RegistryChallenge
+    status: proved
+    note: Every discrete subgroup Gamma <= Isom(E^n) with n <= 3 satisfies Finite (MaxFiniteClasses Gamma) and M(Gamma) <= 2^n unconditionally without computer census input.

@@ -1,23 +1,25 @@
-# Counting Singularities of Flat Orbifolds: Lebedeva's Conjecture Resolved up to Dimension 4 and for Abelian Point Groups
+# Lebedeva's Conjecture for Flat Orbifolds up to Dimension 3, Abelian Point Groups, and Cocompact Reduction (Lean 4 Formalization)
 
 Author: Dave Goel
 
-First version: December 4, 2026. This version (1.01): December 4, 2026.
+This branch (`palomar/v2.01`) is the pure Apache-2.0 Lean 4 formalization and comparator snapshot for Palomar Registry submission (the full repository including the paper PDFs and LaTeX source lives on `main` and at the links below).
 
-## Contents
+## Paper
 
-- `P050_focused_v1.01_33eef8e1.pdf` — Focused edition (`22` pages, MD5 `33eef8e172263eb6578f56a629a9e77c`), Zenodo all-versions DOI: https://doi.org/10.5281/zenodo.24841896
-- `P050_expanded_v1.01_470a7c1f.pdf` — Expanded edition (`25` pages, MD5 `470a7c1f2a9546bc6896e420842cb2b1`), Zenodo all-versions DOI: https://doi.org/10.5281/zenodo.24841887
-- `focused/` — Self-contained LaTeX source and figures for the focused edition (`main.tex`).
-- `expanded/` — Self-contained LaTeX source and figures for the expanded edition (`main.tex`).
+- **Article:** *Counting Singularities of Flat Orbifolds: Lebedeva's Conjecture Resolved up to Dimension 4 and for Abelian Point Groups*
+  - Hexagon Math (Focused): https://hexagonmath.org/2612.00465
+  - Zenodo (Focused, all versions): https://doi.org/10.5281/zenodo.24841896
+  - Hexagon Math (Expanded): https://hexagonmath.org/2612.00464
+  - Zenodo (Expanded, all versions): https://doi.org/10.5281/zenodo.24841887
 
-## Building the PDFs
+## What is in this repository
 
-```bash
-cd focused && pdflatex main.tex && pdflatex main.tex
-cd ../expanded && pdflatex main.tex && pdflatex main.tex
-```
+- [lean/](lean/) — Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, `module` mode) formalization with zero custom Lean axioms, zero `native_decide`, and zero proof holes in `lean/LebedevaOrbifolds/` or `lean/RegistrySolution.lean`:
+  - **Palomar Registry 9-target unconditional challenge ([lean/RegistryChallenge.lean](lean/RegistryChallenge.lean), `278` lines / `14.5` KiB, vs [lean/RegistrySolution.lean](lean/RegistrySolution.lean), [lean/comparator.json](lean/comparator.json)):** compares nine headline 100%-unconditional theorems proved from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) alone with zero external mathematical hypotheses — cocompact reduction with Bieberbach--Zassenhaus discharged in Lean (`thm_2_1_cocompact`), universal mutual-preservation midpoint disjointness (`thm_2_3_midpoint_disjoint`), unconditional 0-dimensional bound $N(\Gamma) \le 2^n$ (`cor_zero_dim_le_two_pow`), normal-abelian sector and full abelian point-group bounds $W(\Gamma) \le 2^n$ (`cor_2_4_normal_abelian`, `cor_2_4_abelian`), universal unweighted $\mathbb{Q}$-reducible fibration (`thm_2_6_fibration`), minimal-dimension counterexample structure (`cor_1_3_minimal_counterexample`), computer-free 3D cubic point-group classification and $M(\Gamma) \le 7$ (`thm_2_11_dim3_cubic`), and the complete computer-free proof of Lebedeva's conjecture $M(\Gamma) \le 2^n$ for all discrete $\Gamma \le \mathrm{Isom}(\mathbb{E}^n)$ with $n \le 3$ (`thm_2_11_dim_le_3`).
+  - **Companion 33-target full library (`lean/LebedevaOrbifolds/Paper/Statements.lean` and [comparator/](comparator/)):** includes the nine registered theorems above, 20 additional unconditional theorems (Theorem 1.5 universal projection, Theorem 1.6(c) infinite $8k$-dimensional split $C_6$ subwreath bound $W \le 127^k < 2^{8k}$, Proposition 2.5 $I2_13$ overlap, Example 2.7 $P3_1$ obstruction, Proposition 3.4 nine-grid disproof, Lemmas 2.8–2.9, 1D exact classification, and the three Conjecture 4.3 lower-bound families), and 4 declarations explicitly parameterized by named `Prop` hypotheses for Lebedeva (2015, Thm. 1.5) box rigidity or the dual-implementation 5,019-type BBNWZ computer census in dimensions $2 \le n \le 4$ (logs in `lean/logs/`).
+  - Includes the reading guide ([lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md)), claim map ([lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv)), audit notes ([lean/AUDIT_NOTES.md](lean/AUDIT_NOTES.md)), kernel axiom report ([lean/AUDIT.md](lean/AUDIT.md)), metadata ([lean/formalization.yaml](lean/formalization.yaml)), and verification script ([lean/scripts/check.sh](lean/scripts/check.sh)).
+- [comparator/](comparator/) — companion 33-target `lake comparator` challenge ([comparator/Challenge.lean](comparator/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)) comparing all 33 mapped declarations against `lean/`. See [comparator/README.md](comparator/README.md).
 
 ## License
 
-The source code and scripts in this repository are licensed under the Apache License, Version 2.0 (`LICENSE`). The manuscript text and PDFs are All Rights Reserved by Dave Goel.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
