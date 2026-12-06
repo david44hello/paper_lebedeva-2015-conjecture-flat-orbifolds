@@ -218,7 +218,10 @@ theorem cor_zero_dim_le_two_pow {n : ℕ} (Γ : Subgroup (EucIsom n)) (hΓ : IsC
     Finite {c : MaxFiniteClasses Γ // classDim c = 0} ∧ N Γ ≤ 2 ^ n := by
   sorry
 
-/-- **Theorem 1.2 / Corollary 2.4 (Normal-Abelian Sectors).** -/
+/-- **Theorem 1.2 / Corollary 2.4 (Normal-Abelian Sector Bound).**
+For any normal abelian subgroup `Nsub ≤ pointGroup Γ`, the set `I` of maximal finite conjugacy
+classes whose linear image lies in `Nsub` is finite and satisfies the restricted weighted sum bound
+`∑_{c ∈ I} 2^(classDim c) ≤ 2^n`. -/
 theorem cor_2_4_normal_abelian {n : ℕ} (Γ : Subgroup (EucIsom n)) (hΓ : IsCocompactCryst Γ)
     (Nsub : Subgroup (Orth n)) (hNle : Nsub ≤ pointGroup Γ)
     (hNnorm : ∀ g ∈ pointGroup Γ, ∀ h ∈ Nsub, g * h * g⁻¹ ∈ Nsub)
@@ -231,13 +234,21 @@ theorem cor_2_4_normal_abelian {n : ℕ} (Γ : Subgroup (EucIsom n)) (hΓ : IsCo
     (∑ᶠ c : {x : MaxFiniteClasses Γ // x ∈ I}, (2 : ℕ) ^ classDim c.1) ≤ 2 ^ n := by
   sorry
 
-/-- **Theorem 1.2 / Corollary 2.4 (All Abelian Point Groups, `W(Γ) ≤ 2^n`).** -/
+/-- **Theorem 1.2 / Corollary 2.4 (Abelian Point Groups, Full-Group Bound `W(Γ) ≤ 2^n`).**
+When the entire point group `pointGroup Γ` is abelian, `MaxFiniteClasses Γ` is finite and the full
+weighted sum satisfies `W(Γ) ≤ 2^n`. -/
 theorem cor_2_4_abelian {n : ℕ} (Γ : Subgroup (EucIsom n)) (hΓ : IsCocompactCryst Γ)
     (hab : ∀ g₁ ∈ pointGroup Γ, ∀ g₂ ∈ pointGroup Γ, g₁ * g₂ = g₂ * g₁) :
     Finite (MaxFiniteClasses Γ) ∧ W Γ ≤ 2 ^ n := by
   sorry
 
-/-- **Theorem 1.3(a) / Theorem 2.6 (Universal Unweighted `ℚ`-Reducible Fibration).** -/
+/-- **Theorem 1.3(a) / Theorem 2.6 (Unweighted `ℚ`-Reducible Fibration Counting Bound).**
+Given a proper nonzero `G`-invariant rational subspace `U₁` of dimension `n₁`, asserts the
+existence of a cocompact crystallographic group `ΓB` in dimension `n₂ = n - n₁` and fiber
+cocompact crystallographic groups `Γf α` in dimension `n₁` (indexed by `α : MaxFiniteClasses ΓB`),
+with point groups realized as quotients of `pointGroup Γ` and of subgroups `H ≤ pointGroup Γ`,
+satisfying `M(Γ) ≤ ∑_α M(Γf α)` and `M(Γ) ≤ M(ΓB) · B` (obtained in the proof via the geometric
+quotient-by-real-span and representative-preimage fibration construction). -/
 theorem thm_2_6_fibration {n : ℕ} (Γ : Subgroup (EucIsom n)) (hΓ : IsCocompactCryst Γ)
     (U₁ : Submodule ℚ (Euc n)) (hUinv : IsGInvariantQSubspace Γ U₁)
     (hUneBot : U₁ ≠ ⊥) (hUneTop : U₁ ≠ rationalSpace Γ) :
@@ -263,7 +274,10 @@ theorem cor_1_3_minimal_counterexample {n : ℕ} (hn : 1 ≤ n) (Γ : Subgroup (
     3 * commutantDim Γ ≤ n ∧ (Nat.Prime n → commutantDim Γ = 1) := by
   sorry
 
-/-- **Theorem 1.4 / Theorem 2.11 (Computer-Free 3D Cubic Bound, `M(Γ) ≤ 7`).** -/
+/-- **Theorem 1.4 / Theorem 2.11 (Computer-Free 3D Cubic Counting Bound, `M(Γ) ≤ 7`).**
+Establishes finiteness and the counting bound `M(Γ) ≤ 7` for every `ℚ`-irreducible 3-dimensional
+cocompact crystallographic group `Γ` (proved unconditionally via the separately formalized 3D cubic
+point-group and Bravais-lattice classification theorems in `LebedevaOrbifolds`). -/
 theorem thm_2_11_dim3_cubic (Γ : Subgroup (EucIsom 3))
     (hΓ : IsCocompactCryst Γ) (hirr : IsQIrreducible Γ) :
     Finite (MaxFiniteClasses Γ) ∧ M Γ ≤ 7 := by
