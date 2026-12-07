@@ -1,0 +1,22 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "LebedevaOrbifoldsRegistry.thm_2_1_cocompact",
+    "LebedevaOrbifoldsRegistry.thm_2_3_midpoint_disjoint",
+    "LebedevaOrbifoldsRegistry.cor_zero_dim_le_two_pow",
+    "LebedevaOrbifoldsRegistry.cor_2_4_normal_abelian",
+    "LebedevaOrbifoldsRegistry.cor_2_4_abelian",
+    "LebedevaOrbifoldsRegistry.thm_2_6_fibration",
+    "LebedevaOrbifoldsRegistry.cor_1_3_minimal_counterexample",
+    "LebedevaOrbifoldsRegistry.thm_2_11_dim3_cubic",
+    "LebedevaOrbifoldsRegistry.thm_2_11_dim_le_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

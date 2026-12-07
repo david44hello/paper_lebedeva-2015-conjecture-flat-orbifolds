@@ -1,0 +1,60 @@
+[
+  {
+    "dimension": 2,
+    "verified": 17,
+    "expected": 17,
+    "missing": [],
+    "mismatch": [],
+    "equal_M": [
+      2,
+      6
+    ],
+    "W_violations": [],
+    "max_M": 4,
+    "max_W": 4
+  },
+  {
+    "dimension": 3,
+    "verified": 219,
+    "expected": 219,
+    "missing": [],
+    "mismatch": [],
+    "equal_M": [
+      2,
+      10,
+      16,
+      47,
+      48
+    ],
+    "W_violations": [],
+    "max_M": 8,
+    "max_W": 8
+  },
+  {
+    "dimension": 4,
+    "verified": 4783,
+    "expected": 4783,
+    "missing": [],
+    "mismatch": [],
+    "equal_M": [
+      2,
+      10,
+      21,
+      117,
+      135,
+      138,
+      161,
+      287,
+      643,
+      660,
+      817,
+      819,
+      893,
+      937,
+      1099
+    ],
+    "W_violations": [],
+    "max_M": 16,
+    "max_W": 16
+  }
+]
