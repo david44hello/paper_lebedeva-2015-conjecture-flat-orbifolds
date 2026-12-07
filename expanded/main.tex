@@ -47,27 +47,28 @@
 
 \title{\bfseries Expanded Version of ``Counting Singularities of Flat Orbifolds: Lebedeva's Conjecture Resolved up to Dimension 4 and for Abelian Point Groups''}
 \author{Dave Goel}
-\date{First version: December 4, 2026. This version (1.01): December 4, 2026.}
+\date{First version: December 4, 2026. This version (2.01): December 6, 2026.}
 
 \begin{document}
 \maketitle
-
+\vspace{-2.0em}
 \begin{center}
-\small\textbf{NOTE:} This is an expanded version of the more focused article \cite{Goel2026Focused}: \url{https://doi.org/10.5281/zenodo.24841896}
+\small\textbf{NOTE:} This is an expanded version of the more focused article \cite{Goel2026Focused}: \url{https://hexagonmath.org/2612.00465}
 \end{center}
+\vspace{-1.0em}
 
 \begin{abstract}
 For a discrete group $\Gamma$ of Euclidean isometries on $\E^n$, let $M(\Gamma)$ count the $\Gamma$-conjugacy classes of maximal finite subgroups---equivalently, the simple singular sets of the flat orbifold $\E^n/\Gamma$ or maximal Wyckoff positions of a crystal. Perelman and Lebedeva proved that at most $2^n$ such classes fix isolated points (with equality characterizing $n$-boxes, a special family of flat orbifolds whose point groups lie in $C_2^n$), and Fujioka established a non-explicit bound $M(\Gamma) \le C(n)$. Lebedeva (2015) and Petrunin (2026) conjectured that $M(\Gamma) \le 2^n$ in general and that equality forces every simple singular set to be $0$-dimensional.
 
-We introduce the dimension-weighted sum $W(\Gamma) := \sum_{[F]} 2^{\dim \Fix(F)}$, whose conjectured bound $W(\Gamma) \le 2^n$ unifies $M(\Gamma) \le 2^n$ with equality rigidity. In low dimensions, we give a computer-free proof of $M(\Gamma) \le 2^n$ for $n \le 3$ and verify both $M(\Gamma) \le 2^n$ and $W(\Gamma) \le 2^n$ (with equality rigidity) across all $5{,}019$ crystallographic affine types in $2 \le n \le 4$ by two independent exact implementations. Across all dimensions, we reduce the problem to cocompact crystallographic groups, prove $W(\Gamma) \le 2^n$ for all abelian point groups (and normal-abelian sectors) via a midpoint-packing theorem, prove $W(\Gamma) \le 2^n$ for all non-torsion-free $\Q$-irreducible actions whose rational commutant has dimension at least $n/2$, establish an unweighted $\Q$-reducible fibration inequality and a universal projection bound for positive-dimensional fixed flats, and prove $W(\Gamma) \le 127^k < 2^{8k}$ unconditionally for an infinite split family spanning every dimension $8k$ ($k \ge 1$). While both $M(\Gamma) \le 2^n$ and $W(\Gamma) \le 2^n$ remain open for general $n \ge 5$, we prove inductive normalizer-descent and block-stabilizer split reductions together with three sharp obstructions showing where naive midpoint packing, weighted fiber-summing, and $3$-torsion congruence-grid heuristics fail. This expanded edition includes all proofs from the focused article together with three additional higher-dimensional obstruction and deep-grid results, complete exact low-dimensional census histograms, and a rational Aschbacher/Clifford--Wreath structural roadmap for $n \ge 5$.
+We introduce the dimension-weighted sum $W(\Gamma) := \sum_{[F]} 2^{\dim \Fix(F)}$, whose conjectured bound $W(\Gamma) \le 2^n$ unifies $M(\Gamma) \le 2^n$ with equality rigidity. In low dimensions, we give a computer-free proof of $M(\Gamma) \le 2^n$ for $n \le 3$ and verify both $M(\Gamma) \le 2^n$ and $W(\Gamma) \le 2^n$ (with equality rigidity) across all $5{,}019$ crystallographic affine types in $2 \le n \le 4$ by two independent exact implementations. Across all dimensions, we reduce the problem to cocompact crystallographic groups, prove $W(\Gamma) \le 2^n$ for all abelian point groups (and normal-abelian sectors) via a midpoint-packing theorem, prove $W(\Gamma) \le 2^n$ for all non-torsion-free $\Q$-irreducible actions whose rational commutant has dimension at least $n/2$, establish an unweighted $\Q$-reducible fibration inequality and a universal projection bound for positive-dimensional fixed flats, and prove $W(\Gamma) \le 127^k < 2^{8k}$ unconditionally for an infinite split family spanning every dimension $8k$ ($k \ge 1$). While both $M(\Gamma) \le 2^n$ and $W(\Gamma) \le 2^n$ remain open for general $n \ge 5$, we prove inductive normalizer-descent and block-stabilizer split reductions together with three sharp obstructions showing where naive midpoint packing, weighted fiber-summing, and $3$-torsion congruence-grid heuristics fail. This expanded edition includes all proofs from the focused article together with three additional higher-dimensional obstruction and deep-grid results, complete exact low-dimensional census histograms, and a rational Aschbacher/Clifford--Wreath structural roadmap for $n \ge 5$. The main results are verified in Lean.\footnote{Theorems~1.1--1.6 are verified in Lean~4 from Lean's three standard axioms, with explicit hypotheses for Lebedeva (2015, Thm.~1.5) and the BBNWZ $2 \le n \le 4$ computer census on 4 of 33 mapped claims (the remaining 29 unconditional), checked with lake comparator using nanoda 0.4.32, with nine unconditional theorems (cocompact reduction, midpoint packing and abelian/normal-abelian point groups, $\mathbb{Q}$-reducible fibration, minimal-counterexample structure, and the computer-free $n \le 3$ proof) registered on Palomar at\newline \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000010&version=1} and Lean source at\newline \url{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v2.00/lean}}
 \end{abstract}
 
 \section{Introduction and Main Results}
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_before_after.pdf}
-\caption{Before-and-after overview of Lebedeva's (2015) conjecture ($M(\Gamma) \le 2^n$) and its dimension-weighted strengthening ($W(\Gamma) = \sum_{[F]} 2^{d_F} \le 2^n$, where $d_F := \dim\Fix_{\E^n}(F)$), with $e := \dim_\Q \End_{\Q[G]}(\Q^n)$ for a $\Q$-irreducible point group $G$ and BBNWZ denoting the Brown--B\"ulow--Neub\"user--Wondratschek--Zassenhaus space-group catalog \cite{BBNWZ1978}. Prior unconditional results ($N(\Gamma) \le 2^n$ and elementary $n \le 2$) appear in solid green on the left. On the right, solid green marks unconditional theorems proved or computationally verified in this paper (with Row~1 retaining Lebedeva's $0$-dimensional bound); dashed green marks the normalizer-descent inequality (Theorem~\ref{thm:main-higher}(a)) and block-stabilizer split reduction (Theorem~\ref{thm:main-higher}(b)) proved under the smaller-dimensional weighted induction hypothesis $\IHW(<n)$; red text records our three proved obstructions ($I2_1 3$ midpoint overlap, $P3_1$ weighted fiber-sum failure, and $C_3 \wr A_4$ nine-grid disproof); and hatched gray marks what remains open. Section~\ref{sec:obstructions} proves three further higher-dimensional obstruction and deep-grid results (Propositions~\ref{prop:d11}--\ref{prop:j1j2}).}
+\includegraphics[width=\textwidth]{fig1_before_after_v201.pdf}
+\caption{Before-and-after overview of Lebedeva's (2015) conjecture ($M(\Gamma) \le 2^n$) and its dimension-weighted strengthening ($W(\Gamma) = \sum_{[F]} 2^{d_F} \le 2^n$, $d_F := \dim\Fix_{\E^n}(F)$), where $e := \dim_\Q \End_{\Q[G]}(\Q^n)$ and BBNWZ denotes the space-group catalog \cite{BBNWZ1978}. \textbf{(a)}~Dimension--structure phase map across all discrete isometric actions. \textbf{(b)}~Exact $\Q$-irreducible non-abelian parameter plane $(n, e/n = 1/k)$, plotting all realizable $(n, 1/k)$ pairs for $n \le 12$ ($n \in \{4, 8, 12\}$ for $k = 1$; even $n$ for $k = 2$; $k \mid n$ for $k \ge 3$ except $(9, 1/3)$, obstructed by finite subgroups of $O(3)$). Pale green marks prior results, bold dark green marks new unconditional theorems and exact censuses, dashed green marks inductive reductions under $\IHW(<n)$, red stars mark our three proved obstructions ($P3_1$, $I2_1 3$, and $C_3 \wr A_4$), and hatched gray marks the open frontier. Section~\ref{sec:obstructions} proves three further higher-dimensional obstruction and deep-grid results (Propositions~\ref{prop:d11}--\ref{prop:j1j2}).}
 \label{fig:before-after}
 \end{figure}
 
@@ -248,7 +249,7 @@ Hence $z(t, \varepsilon) \in \operatorname{int}(\widetilde{\mathcal{W}}_1(B_1)) 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_geometry_midpoint_p31.pdf}
+\includegraphics[width=\textwidth]{fig2_geometry_midpoint_p31.pdf}
 \caption{Geometric mechanisms of Section~\ref{sec:foundations}. \textbf{(a)}~Left: the $2$-box $\Z^2 \rtimes \{\pm I\}$ packs four disjoint midpoint cells of volume $1/4$ ($M = W = 4 = 2^2$), whereas pure $\Z^2$ has $M = 1$ and $W = 4$. Right: under mutual preservation (Theorem~\ref{thm:midpoint-disjoint}), $\widetilde{\mathcal{W}}_1(B_1)$ and $\widetilde{\mathcal{W}}_2(B_2)$ are separated by a proper bisecting hyperplane in $E_{00} = U_1^\perp \cap U_2^\perp$. \textbf{(b)}~The torsion-free $3$-dimensional screw group $P3_1$ projecting onto $p3$: each of the three $3$-fold centers has fiber $\bar\Gamma_\alpha \cong \Z$ of weight $2$, so naive fiber-summing gives $2+2+2 = 6 < 8 = W(P3_1)$.}
 \label{fig:geometry}
 \end{figure}
@@ -368,7 +369,7 @@ In all five cubic crystal classes, $M(\Gamma) \le 7 < 8$.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig3_bbnwz_census.pdf}
+\includegraphics[width=\textwidth]{fig3_bbnwz_census.pdf}
 \caption{Exact distributions of unweighted $M(\Gamma)$ (solid blue) and dimension-weighted $W(\Gamma)$ (hatched green) across all $219$ three-dimensional and $4{,}783$ four-dimensional affine crystallographic space-group types in the BBNWZ catalog \cite{BBNWZ1978}. Zero violations occur above $2^n$; every equality case $M(\Gamma) = 2^n$ ($5$ in $3$D, $15$ in $4$D) consists exclusively of $0$-dimensional singular points, and no space group attains $W(\Gamma) = 2^n - 1$ in either dimension.}
 \label{fig:bbnwz}
 \end{figure}
@@ -462,7 +463,7 @@ We next prove an unconditional, exponentially contracting weighted bound for an 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/fig4_proved_higher_dim.pdf}
+\includegraphics[width=\textwidth]{fig4_proved_higher_dim_v2.pdf}
 \caption{Quantitative visualizations of two proved mechanisms. \textbf{(a)}~Exponential decay of the unconditional AM--GM log-multiplier upper bound $W(\Gamma)/2^{8k} \le (127/256)^k$ for split $8k$-dimensional $C_6$ subwreaths (Theorem~\ref{thm:127k}), compared with the nonidentity-sign local Burnside factor $(110/256)^k$ from the proof of Theorem~\ref{thm:127k} and the conjecture ceiling $1$. \textbf{(b)}~Exact $(t, \varepsilon)$-slice of the open midpoint-overlap region $\operatorname{int}(\widetilde{\mathcal{W}}_1(B_1) \cap \widetilde{\mathcal{W}}_2(B_2))$ on the cubic space group $I2_1 3$ (Proposition~\ref{prop:i213-proof}), where $B_1$ and $B_2$ are the $C_2$- and $C_3$-axes, $r_1(B_2)$ is the nearest $C_2$-translate of $B_2$, and $x_2 = 2z - \pi_{B_2}(z)$ lies closer to $B_2$ than to $r_1(B_2)$ strictly between $\varepsilon = 0$ and the exact parabola $\varepsilon = \frac{64}{27}t^2$.}
 \label{fig:higher-dim}
 \end{figure}
@@ -593,7 +594,7 @@ Let $V = V_1 \otimes_\Q V_2$ be a rational tensor representation of dimension $D
 (2) Set $L_- := L \cap V_-$. Because $J_i^2 = -I$ and $2 = -i(1 + i)^2$ is ramified in $\Z[i]$ with unique prime ideal $(1 + i)$ of residue field $\F_2$, the localization $\Z_{(2)}[i]$ is a discrete valuation ring, so every finitely generated torsion-free $\Z_{(2)}[J_i]$-lattice $L_{i,(2)}$ is free over $\Z_{(2)}[i]$. Modulo $2$, $\Z_{(2)}[i]/(2) \cong \F_2[\epsilon]/(\epsilon^2)$ ($\epsilon = 1 + J_i$) is free of rank $1$ over $\F_2[\langle J_i \rangle / \langle -I \rangle] \cong \F_2[C_2]$, and on $V_1 \otimes V_2$ the involution $x = J_1 J_2$ acts on $\F_2[\epsilon_1]/(\epsilon_1^2) \otimes_{\F_2} \F_2[\epsilon_2]/(\epsilon_2^2)$ as $(1 + \epsilon_1)(1 + \epsilon_2) = 1 + \epsilon_1 + \epsilon_2 + \epsilon_1\epsilon_2$, whose $(x - I)$-image is the $2$-dimensional subspace $\operatorname{span}_{\F_2}\{\epsilon_1 + \epsilon_2 + \epsilon_1\epsilon_2, \epsilon_1\epsilon_2\}$. Summing over $D/4$ free tensor copies yields $\operatorname{rank}_{\F_2}(x - I) = D/2$. Since $(x - I)L \subseteq L_-$ and $[(x - I)L : 2L_-] \ge [(x - I)L : (x - I)L \cap 2L] = 2^{\operatorname{rank}_{\F_2}(x - I)} = 2^{D/2} = [L_- : 2L_-]$, we obtain $(x - I)L = L_-$ and hence $H^1(\langle x \rangle, L) \cong L_- / (x - I)L = 0$.
 \end{proof}
 
-\section{Discussion, Open Frontier, and Conjectures}\label{sec:discussion}
+\section{Discussion}\label{sec:discussion}
 
 Compared to the prior state of Lebedeva's (2015) conjecture---where only the $0$-dimensional point bound $N(\Gamma) \le 2^n$ \cite{Lebedeva2015} and Fujioka's non-explicit bound $M(\Gamma) \le C(n)$ \cite{Fujioka2025} were known---introducing the dimension-weighted invariant $W(\Gamma)$ converts the problem from an isolated geometric packing question into a quantitative geometric-algebraic program. Unconditionally, the conjecture is now settled in full through dimension $4$ (computer-free for $n \le 3$, exact dual-implementation census across all $5{,}019$ BBNWZ types in $2 \le n \le 4$), for all abelian point groups in every dimension, for every non-torsion-free crystallographic group with $\Q$-irreducible point group and rational commutant dimension $\dim_\Q \End_{\Q[G]}(\Q^n) \ge n/2$, and for the infinite split family of $8k$-dimensional $C_6$ subwreaths ($W(\Gamma) \le 127^k < 2^{8k}$), while minimal counterexamples to $M(\Gamma) \le 2^n$ are reduced to cocompact $\Q$-irreducible non-abelian actions with $n / \dim_\Q \End_{\Q[G]}(\Q^n) \ge 3$.
 
@@ -656,7 +657,7 @@ This work was done overwhelmingly by AI models, steered by the author in a conti
 \setlength{\itemsep}{2pt}
 
 \bibitem{Goel2026Focused}
-D.~Goel, \emph{Counting Singularities of Flat Orbifolds: Lebedeva's Conjecture Resolved up to Dimension 4 and for Abelian Point Groups}, preprint (2026),\newline \url{https://doi.org/10.5281/zenodo.24841896}
+D.~Goel, \emph{Counting Singularities of Flat Orbifolds: Lebedeva's Conjecture Resolved up to Dimension 4 and for Abelian Point Groups}, preprint (2026), Hexagon \url{https://hexagonmath.org/2612.00465}\newline Zenodo \url{https://doi.org/10.5281/zenodo.24841896}\newline Palomar \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000010&version=1}
 
 \bibitem{Abels1999}
 H.~Abels, \emph{Properly discontinuous groups of affine transformations: a survey}, Geom.\ Dedicata \textbf{87} (2001), 309--333; see also \emph{Discrete groups of affine isometries}, J.\ Lie Theory \textbf{9} (1999), no.~2, 321--350.
