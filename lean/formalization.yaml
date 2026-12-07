@@ -133,9 +133,12 @@ status:
     counterexample, and Theorem 1.4/2.11 3D cubic and complete computer-free n <= 3 resolution),
     compared in the self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean,
     292 lines / 15.5 KiB, namespace LebedevaOrbifoldsRegistry) against lean/RegistrySolution.lean.
-    Every declaration depends solely on Lean's three standard axioms (propext, Classical.choice,
-    Quot.sound), with zero custom Lean axioms, zero external hypotheses in RegistryChallenge.lean,
-    zero native_decide, and no proof holes in lean/LebedevaOrbifolds/ or lean/RegistrySolution.lean.
+    Every audited proof declaration in lean/LebedevaOrbifolds/ and lean/RegistrySolution.lean
+    depends solely on Lean's three standard axioms (propext, Classical.choice, Quot.sound),
+    with zero custom Lean axioms, zero external hypotheses in RegistryChallenge.lean, zero
+    native_decide, and no proof holes in lean/LebedevaOrbifolds/ or lean/RegistrySolution.lean
+    (lean/RegistryChallenge.lean serves solely as statement-side Comparator scaffolding with 9
+    deliberate sorry placeholders for the compared targets).
     Outside RegistryChallenge.lean, the companion 33-target library (lean/LebedevaOrbifolds/ and
     comparator/) proves 20 additional unconditional claims and 4 claims explicitly parameterized by
     LebedevaBoxRigidityProp (Lebedeva 2015 Thm. 1.5) or BBNWZCensusDim2to4Prop (dual-implementation
@@ -205,7 +208,7 @@ alignment:
     lean: LebedevaOrbifoldsRegistry.thm_2_1_cocompact
     module: RegistryChallenge
     status: proved
-    note: Every discrete Gamma <= Isom(E^n) descends modulo a finite normal kernel to a cocompact crystallographic group Gamma_bar <= Isom(E^k) with M(Gamma) = M(Gamma_bar), W(Gamma) <= 2^(n-k) W(Gamma_bar), and k = n on equality under IH_M(<n).
+    note: Every discrete Gamma <= Isom(E^n) descends modulo a finite normal kernel to a cocompact crystallographic group Gamma_bar <= Isom(E^k) with M(Gamma) = M(Gamma_bar) and W(Gamma) <= 2^(n-k) W(Gamma_bar); moreover, under the lower-dimensional counting hypothesis IH_M(<n) and finiteness of the maximal finite subgroup classes (Finite (MaxFiniteClasses Gamma)), M(Gamma) = 2^n implies k = n and cocompactness of Gamma.
   - source: Theorem 1.2 / Theorem 2.3 (Universal mutual-preservation midpoint disjointness and weighted bound)
     lean: LebedevaOrbifoldsRegistry.thm_2_3_midpoint_disjoint
     module: RegistryChallenge
