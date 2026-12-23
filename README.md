@@ -2,12 +2,13 @@
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-## Paper (Focused `v3`, December 20, 2026; Expanded `v3`, December 23, 2026)
+## Paper (Focused `v4`, December 23, 2026; Expanded `v3`, December 23, 2026)
 
-- **Focused edition (`v3`, 22 pages; wording update, mathematics and Lean source unchanged from `v2.01`):** [P050_focused_v3.pdf](P050_focused_v3.pdf) (`MD5 49e064ca3ad0719fb1ee378ee0146a2a`)
+- **Focused edition (`v4`, 22 pages):** [P050_focused_v4.pdf](P050_focused_v4.pdf) (`MD5 f892067fe6ee74f05676e889ddf656a8`)
+  - **Permanent record (Focused):** https://mathpreprints.org/MXOUF.XRGZQ
   - **Hexagon Math (Focused):** https://hexagonmath.org/2612.00465
-  - **Zenodo (`v3`):** https://doi.org/10.5281/zenodo.25455361 · **Zenodo (Focused, all versions):** https://doi.org/10.5281/zenodo.24841896
-  - **Public LaTeX source (Focused, `v3`):** [focused/main.tex](focused/main.tex) (`MD5 3d996974193621cf787a7ddbc0ece2e2`)
+  - **Zenodo (`v4`):** https://doi.org/10.5281/zenodo.25571923 · **Zenodo (Focused, all versions):** https://doi.org/10.5281/zenodo.24841896
+  - **Public LaTeX source (Focused, `v4`):** [focused/P050_focused_v4.tex](focused/P050_focused_v4.tex) (and [focused/main.tex](focused/main.tex))
 - **Expanded edition (`v3`, 26 pages):** [P050_expanded_v3.pdf](P050_expanded_v3.pdf) (`MD5 115e8875dff848b61858dae3df687c72`)
   - **Permanent record (Expanded):** https://mathpreprints.org/PPXRH.QFCPT
   - **Hexagon Math (Expanded):** https://hexagonmath.org/2612.00464
@@ -20,7 +21,7 @@ Lean 4 source: https://github.com/david44hello/paper_lebedeva-2015-conjecture-fl
 
 ## What is in this repository
 
-- `P050_focused_v3.pdf` and `focused/` — frozen PDF and public LaTeX source for the focused edition (`v3`).
+- `P050_focused_v4.pdf` and `focused/` — frozen PDF and public LaTeX source for the focused edition (`v4`).
 - `P050_expanded_v3.pdf` and `expanded/` — frozen PDF and public LaTeX source for the expanded edition (`v3`).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair, and verification scripts.
 - `comparator/` — full 33-target `lake comparator` challenge and configuration.
@@ -49,7 +50,7 @@ cd ../expanded && pdflatex main.tex && pdflatex main.tex
 
 ## Licensing
 
-- **Paper PDFs and LaTeX source (`P050_focused_v3.pdf`, `P050_expanded_v3.pdf`, `focused/`, `expanded/`):** Copyright (C) Dave Goel 2026–now. All rights reserved.
+- **Paper PDFs and LaTeX source (`P050_focused_v4.pdf`, `P050_expanded_v3.pdf`, `focused/`, `expanded/`):** Copyright (C) Dave Goel 2026–now. All rights reserved.
 - **Lean 4 formalization, comparator, and repository code (`lean/`, `comparator/`):** Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 <!-- TIMESTAMP_PROOFS_START -->

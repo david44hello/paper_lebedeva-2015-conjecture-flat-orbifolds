@@ -14,7 +14,7 @@
   colorlinks=true,
   linkcolor=black,
   citecolor=black,
-  urlcolor=linkblue
+  urlcolor=blue
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -45,20 +45,32 @@
 \newcommand{\im}{\operatorname{im}}
 \newcommand{\IHW}{\mathrm{IH}_W}
 
-\title{\bfseries Counting Singularities of Flat Orbifolds: Lebedeva's Conjecture Resolved up to Dimension 4 and for Abelian Point Groups}
+\title{\vspace{-28pt}\bfseries Counting Singularities of Flat Orbifolds: Lebedeva's Conjecture Resolved up to Dimension 4 and for Abelian Point Groups}
 \author{Dave Goel}
-\date{First version: December 4, 2026. This version: December 20, 2026.}
+\date{\href{https://doi.org/10.5281/zenodo.24841897}{December 4, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/MXOUF.XRGZQ}{mathpreprints.org/MXOUF.XRGZQ}}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 \maketitle
 
 \begin{abstract}
 For a discrete group $\Gamma$ of Euclidean isometries on $\E^n$, let $M(\Gamma)$ count the $\Gamma$-conjugacy classes of maximal finite subgroups---equivalently, the simple singular sets of the flat orbifold $\E^n/\Gamma$ or maximal Wyckoff positions of a crystal. Perelman and Lebedeva proved that at most $2^n$ such classes fix isolated points (with equality characterizing $n$-boxes, a special family of flat orbifolds whose point groups lie in $C_2^n$), and Fujioka established a non-explicit bound $M(\Gamma) \le C(n)$. Lebedeva (2015) and Petrunin (2026) conjectured that $M(\Gamma) \le 2^n$ in general and that equality forces every simple singular set to be $0$-dimensional.
 
-We introduce the dimension-weighted sum $W(\Gamma) := \sum_{[F]} 2^{\dim \Fix(F)}$, whose conjectured bound $W(\Gamma) \le 2^n$ unifies $M(\Gamma) \le 2^n$ with equality rigidity. In low dimensions, we give a computer-free proof of $M(\Gamma) \le 2^n$ for $n \le 3$ and verify both $M(\Gamma) \le 2^n$ and $W(\Gamma) \le 2^n$ (with equality rigidity) across all $5{,}019$ crystallographic affine types in $2 \le n \le 4$ by two independent exact implementations. Across all dimensions, we reduce the problem to cocompact crystallographic groups, prove $W(\Gamma) \le 2^n$ for all abelian point groups (and normal-abelian sectors) via a midpoint-packing theorem, prove $W(\Gamma) \le 2^n$ for all non-torsion-free $\Q$-irreducible actions whose rational commutant has dimension at least $n/2$, establish an unweighted $\Q$-reducible fibration inequality and a universal projection bound for positive-dimensional fixed flats, and prove $W(\Gamma) \le 127^k < 2^{8k}$ unconditionally for an infinite split family spanning every dimension $8k$ ($k \ge 1$). While both $M(\Gamma) \le 2^n$ and $W(\Gamma) \le 2^n$ remain open for general $n \ge 5$, we prove inductive normalizer-descent and block-stabilizer split reductions together with three sharp obstructions showing where naive midpoint packing, weighted fiber-summing, and $3$-torsion congruence-grid heuristics fail.\footnotemark[1] These results are verified in Lean.\footnotemark[2]
+We introduce the dimension-weighted sum $W(\Gamma) := \sum_{[F]} 2^{\dim \Fix(F)}$, whose conjectured bound $W(\Gamma) \le 2^n$ unifies $M(\Gamma) \le 2^n$ with equality rigidity. In low dimensions, we give a computer-free proof of $M(\Gamma) \le 2^n$ for $n \le 3$ and verify both $M(\Gamma) \le 2^n$ and $W(\Gamma) \le 2^n$ (with equality rigidity) across all $5{,}019$ crystallographic affine types in $2 \le n \le 4$ by two independent exact implementations. Across all dimensions, we reduce the problem to cocompact crystallographic groups, prove $W(\Gamma) \le 2^n$ for all abelian point groups (and normal-abelian sectors) via a midpoint-packing theorem, prove $W(\Gamma) \le 2^n$ for all non-torsion-free $\Q$-irreducible actions whose rational commutant has dimension at least $n/2$, establish an unweighted $\Q$-reducible fibration inequality and a universal projection bound for positive-dimensional fixed flats, and prove $W(\Gamma) \le 127^k < 2^{8k}$ unconditionally for an infinite split family spanning every dimension $8k$ ($k \ge 1$). While both $M(\Gamma) \le 2^n$ and $W(\Gamma) \le 2^n$ remain open for general $n \ge 5$, we prove inductive normalizer-descent and block-stabilizer split reductions together with three sharp obstructions showing where naive midpoint packing, weighted fiber-summing, and $3$-torsion congruence-grid heuristics fail.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Expanded version, with further results~\cite{Goel2026Expanded}: \url{https://hexagonmath.org/2612.00464}}
-\footnotetext[2]{These results are verified in Lean~4 given the stated hypotheses described next, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000010&version=1} (registration covers nine unconditional theorems only, tag \texttt{v2.03}) --- Lean source: \url{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v2.00/lean} --- Details: Theorems~1.1--1.6 (33 mapped claims, zero custom axioms) are verified in Lean~4: 29 claims are proved unconditionally and 4 claims take Lebedeva~(2015, Thm.~1.5, the $n$-box theorem) or the BBNWZ $2 \le n \le 4$ computer census, as applicable, as explicit hypotheses. The Palomar registry entry (tag \texttt{v2.03}) covers specifically the 9 unconditional theorems (cocompact reduction, midpoint packing and abelian/normal-abelian point groups, $\mathbb{Q}$-reducible fibration, minimal-counterexample structure, and the computer-free $n \le 3$ proof); expanded-version results lie outside this formalization.}
+{\renewcommand{\footnotesize}{\fontsize{5.0}{5.7}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-04, 18:45 UTC} --- v1.00: \href{https://doi.org/10.5281/zenodo.24841897}{doi:10.5281/zenodo.24841897} (latest \href{https://doi.org/10.5281/zenodo.24841896}{24841896}) $\cdot$ \href{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v1.00}{GitHub v1.00} $\cdot$ \href{https://hexagonmath.org/2612.00465}{Hexagon 2612.00465}
+\item \textbf{2026-12-04, 21:05 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.24846006}{doi:10.5281/zenodo.24846006} $\cdot$ \href{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v1.01}{GitHub v1.01}
+\item \textbf{2026-12-07, 05:03 UTC} --- v2.01: \href{https://doi.org/10.5281/zenodo.24915721}{doi:10.5281/zenodo.24915721} $\cdot$ \href{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v2.01}{GitHub v2.01}
+\item \textbf{2026-12-20, 16:03 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25455361}{doi:10.5281/zenodo.25455361} $\cdot$ \href{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 15:27 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25571923}{doi:10.5281/zenodo.25571923} $\cdot$ \href{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v4}{GitHub v4}
+\end{itemize}
+Expanded version, with further results~\cite{Goel2026Expanded}: \url{https://hexagonmath.org/2612.00464}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v2.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-07-000010} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-07-000010&version=1} registers 9 selected statements, namely~Theorems~2.1, 2.3, 2.6, and~2.11, Corollaries~1.3 and~2.4, and the unconditional zero-dimensional bound, on tag \url{https://github.com/david44hello/paper_lebedeva-2015-conjecture-flat-orbifolds/tree/v2.03/lean} ). 29 of 33 checked statements are proved unconditionally (Section~1.1 basic counting identity and integer-lattice example, Theorem~2.1 on cocompact reduction with Bieberbach--Zassenhaus proved in Lean, Section~2.2 lift disjointness and zero-dimensional bound, Lemma~2.2, Theorem~2.3, Corollary~2.4, Proposition~2.5, Theorem~2.6, Example~2.7, Lemmas~2.8 and~2.9, Corollary~1.3 on minimal counterexamples, Theorem~2.11 for three-dimensional cubic groups and all discrete groups up to dimension~3, the dimension-1 row of~Table~2, Theorem~2.12, Proposition~3.1, Theorems~3.2 and~3.3, Proposition~3.4, and the three lower-bound families of~Conjecture~4.3 without the primitivity adjectives, with~Theorem~2.1, Proposition~3.1, and part~3 of~Theorem~3.2 taking the lower-dimensional induction hypotheses as stated in the paper), and 4 (Section~1.1 equality rigidity, the dimension up to~5 cocompactness clause of~Theorem~1.1, the strict inequality clause of~Theorem~2.10 for dimensions at least~2, and the dimension up to~4 and weighted clauses of~Theorem~1.4) are proved from two explicit hypotheses comprising Lebedeva's box-rigidity theorem (for equality rigidity and the strict clause of~Theorem~2.10) and our own dual-implementation computer census of all 5,019 BBNWZ crystallographic types in dimensions 2 through~4 (for the dimension up to~5 clause of~Theorem~1.1 and the dimension up to~4 and weighted clauses of~Theorem~1.4), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Lebedeva's box-rigidity theorem, our own 5,019-type computer census, the exact counts and histograms of~Theorem~1.4 and~Table~2 for dimensions 2, 3, and~4 covering 17, 219, and 4,783 types with equality for 2, 5, and 15 of them, the primitivity adjectives in the~Conjecture~4.3 lower bounds, open~Conjectures~4.1--4.3, and the companion expanded paper are not formalized as stated.}
+}
 \setcounter{footnote}{2}
 
 \section{Introduction and Main Results}
@@ -550,7 +562,7 @@ Among non-torsion-free cocompact crystallographic groups $\Gamma \curvearrowrigh
 
 \noindent\begin{minipage}{\linewidth}
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 \end{minipage}
 
 \begin{thebibliography}{99}
